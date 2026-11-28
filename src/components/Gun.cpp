@@ -22,6 +22,9 @@
 #define BULLET_DAMAGE 10
 #define BULLET_MAX_DISTANCE 1000.0f
 
+#define PELLETS_PER_SIDE 1
+#define PELLET_SPREAD 0.15f  // Radianos entre um projétil e o próximo
+
 Gun::Gun(GameObject& associated, std::weak_ptr<GameObject> character)
     : Component(associated),
       shotSound("assets/audio/Range.wav"),
@@ -114,8 +117,12 @@ void Gun::Shoot(Vec2 target) {
     // Tiro do player acerta os outros; tiro de NPC acerta só o player
     bool targetsPlayer = (owner->GetComponent<Character>() != Character::player);
 
-    Game::GetInstance().GetState().AddObject(GameObjectFactory::CreateBullet(muzzle, angle, BULLET_SPEED, BULLET_DAMAGE, BULLET_MAX_DISTANCE, targetsPlayer));
-
+    State& state = Game::GetInstance().GetState();
+    for (int i = -PELLETS_PER_SIDE; i <= PELLETS_PER_SIDE; i++) {
+        float pelletAngle = angle + i * PELLET_SPREAD;
+        state.AddObject(GameObjectFactory::CreateBullet(muzzle, pelletAngle, BULLET_SPEED, BULLET_DAMAGE, BULLET_MAX_DISTANCE, targetsPlayer));
+    }
+    
     shotSound.Play(1);
     cooldownState = 1;
     cdTimer.Restart();
