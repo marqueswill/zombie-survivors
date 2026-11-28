@@ -27,8 +27,8 @@ void GameObject::Start() {
 
 // Percorre o vetor de componentes chamando o Update(dt) dos mesmos.
 void GameObject::Update(float dt) {
-    for (auto& cpt : components) {
-        cpt->Update(dt);
+    for (size_t i = 0; i < components.size(); i++) {
+        components[i]->Update(dt);
     }
 }
 

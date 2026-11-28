@@ -41,6 +41,12 @@ void Zombie::Damage(int damage) {
 
         if (animator != nullptr) {
             animator->SetAnimation("dead");
+
+            Collider* collider = associated.GetComponent<Collider>();
+            if (collider != nullptr) {
+                associated.RemoveComponent(collider);
+                delete collider;
+            }
         }
 
         deathSound.Play(1);
