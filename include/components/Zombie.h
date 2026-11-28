@@ -28,6 +28,7 @@ class Zombie : public Component {
     bool hit = false;
     Timer hitTimer;
     Timer deathTimer;
+    bool facingLeft = false;
 };
 
 #endif

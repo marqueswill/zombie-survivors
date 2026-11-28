@@ -37,13 +37,15 @@ void Zombie::Damage(int damage) {
 
     Animator* animator = associated.GetComponent<Animator>();
 
+    std::string suffix = facingLeft ? "_left" : "";
+
     if (hitpoints <= 0) {
         dead = true;
         hit = false;
         deathTimer.Restart();
 
         if (animator != nullptr) {
-            animator->SetAnimation("dead");
+            animator->SetAnimation("dead" + suffix);
 
             Collider* collider = associated.GetComponent<Collider>();
             if (collider != nullptr) {
@@ -58,7 +60,7 @@ void Zombie::Damage(int damage) {
         hitTimer.Restart();
 
         if (animator != nullptr) {
-            animator->SetAnimation("hit");
+            animator->SetAnimation("hit" + suffix);
         }
     }
 }
@@ -94,6 +96,12 @@ void Zombie::Update(float dt) {
     Vec2 direction = Character::player->GetPosition() - associated.box.getCenter();
 
     if (direction.mod() > 1) {
+        if (direction.x < 0) {
+            facingLeft = true;
+        } else if (direction.x > 0) {
+            facingLeft = false;
+        }
+
         Vec2 step = direction.normalize() * ZOMBIE_SPEED * dt;
         associated.box.x += step.x;
         associated.box.y += step.y;
@@ -101,7 +109,7 @@ void Zombie::Update(float dt) {
 
     Animator* animator = associated.GetComponent<Animator>();
     if (animator != nullptr) {
-        animator->SetAnimation("walking");
+        animator->SetAnimation(facingLeft ? "walking_left" : "walking");
     }
 }
 

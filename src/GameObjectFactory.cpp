@@ -1,5 +1,6 @@
 #include "GameObjectFactory.h"
 
+#include "components/AIController.h"
 #include "components/Animator.h"
 #include "components/Bullet.h"
 #include "components/Character.h"
@@ -10,7 +11,6 @@
 #include "components/TileSet.h"
 #include "components/WaveSpawner.h"
 #include "components/Zombie.h"
-#include "components/AIController.h"
 
 GameObject* GameObjectFactory::CreateBackground() {
     GameObject* object = new GameObject();
@@ -46,17 +46,13 @@ GameObject* GameObjectFactory::CreateZombie(float x, float y) {
 
     Animator* animator = new Animator(*object);
 
-    animator->AddAnimation(
-        "walking",
-        Animation(0, 3, 0.1f));
+    animator->AddAnimation("walking", Animation(0, 3, 0.1f));
+    animator->AddAnimation("dead", Animation(5, 5, 0));
+    animator->AddAnimation("hit", Animation(4, 4, 0));
 
-    animator->AddAnimation(
-        "dead",
-        Animation(5, 5, 0));
-
-    animator->AddAnimation(
-        "hit",
-        Animation(4, 4, 0));
+    animator->AddAnimation("walking_left", Animation(0, 3, 0.1f, SDL_FLIP_HORIZONTAL));
+    animator->AddAnimation("dead_left", Animation(5, 5, 0, SDL_FLIP_HORIZONTAL));
+    animator->AddAnimation("hit_left", Animation(4, 4, 0, SDL_FLIP_HORIZONTAL));
 
     animator->SetAnimation("walking");
 
