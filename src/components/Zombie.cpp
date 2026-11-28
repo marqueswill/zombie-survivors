@@ -16,12 +16,15 @@ Zombie::Zombie(GameObject& associated)
       hitpoints(30),
       deathSound(Sound("assets/audio/Dead.wav")),
       hit0Sound(Sound("assets/audio/Hit0.wav")) {
-    associated.AddComponent(new Collider(associated, {0.6f, 0.8f}));
     zombieCount++;
 }
 
 Zombie::~Zombie() {
     zombieCount--;
+}
+
+void Zombie::Start() {
+    associated.AddComponent(new Collider(associated, {0.6f, 0.8f}));
 }
 
 void Zombie::Damage(int damage) {

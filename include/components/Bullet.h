@@ -11,6 +11,7 @@ class Bullet : public Component {
    public:
     Bullet(GameObject& associated, float angle, float speed, int damage, float maxDistance, bool targetsPlayer);
 
+    void Start();
     void Update(float dt);
     void Render();
     int GetDamage();

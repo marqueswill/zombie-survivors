@@ -39,7 +39,6 @@ Character::Character(GameObject& associated, std::string sprite)
     animator->AddAnimation("idle_left", Animation(6, 9, 0.2f, SDL_FLIP_HORIZONTAL));
     animator->SetAnimation("idle");
     associated.AddComponent(animator);
-    associated.AddComponent(new Collider(associated, {0.5f, 0.8f}, {0, 5}));
 
     if (player == nullptr) {
         player = this;
@@ -58,6 +57,7 @@ Character::~Character() {
 void Character::Start() {
     State& state = Game::GetInstance().GetState();
     gun = state.AddObject(GameObjectFactory::CreateGun(state.GetObjectPtr(&associated)));
+    associated.AddComponent(new Collider(associated, {0.5f, 0.8f}, {0, 5}));
 }
 
 void Character::Update(float dt) {

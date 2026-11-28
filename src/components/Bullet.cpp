@@ -16,9 +16,13 @@ Bullet::Bullet(GameObject& associated, float angle, float speed, int damage, flo
     SpriteRenderer* renderer = new SpriteRenderer(associated, "assets/img/Bullet.png");
     renderer->SetScale(0.6f, 0.6f);
     associated.AddComponent(renderer);
-    associated.AddComponent(new Collider(associated, {0.5f, 0.8f}));
+
     // Bullet.png aponta para cima, por isso soma 90 graus
     associated.angleDeg = angle * 180 / M_PI + 90;
+}
+
+void Bullet::Start() {
+    associated.AddComponent(new Collider(associated, {0.5f, 0.8f}));
 }
 
 void Bullet::Update(float dt) {
