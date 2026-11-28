@@ -8,6 +8,7 @@
 #include "GameObjectFactory.h"
 #include "components/AIController.h"
 #include "components/Zombie.h"
+#include "components/Character.h"
 
 // Distância do centro da tela onde os inimigos nascem.
 // A janela é 1200x900, então metade da diagonal é 750.
@@ -31,6 +32,10 @@ WaveSpawner::WaveSpawner(GameObject& associated)
 }
 
 void WaveSpawner::Update(float dt) {
+    if (Character::player == nullptr) {
+        return;
+    }
+
     zombieCooldownTimer.Update(dt);
 
     Wave& wave = waves[currentWave];
