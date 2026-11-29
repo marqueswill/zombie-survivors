@@ -71,6 +71,12 @@ void Character::Update(float dt) {
             animator->SetAnimation("dead");
         }
 
+        Collider* collider = associated.GetComponent<Collider>();
+        if (collider != nullptr) {
+            associated.RemoveComponent(collider);
+            delete collider;
+        }
+
         deathTimer.Update(dt);
         if (deathTimer.Get() >= 2.0f) {
             associated.RequestDelete();
