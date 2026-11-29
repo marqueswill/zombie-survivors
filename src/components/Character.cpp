@@ -161,7 +161,7 @@ void Character::NotifyCollision(GameObject& other) {
         return;
     }
 
-    if (other.GetComponent<Zombie>() != nullptr && damageCooldown.Get() >= ZOMBIE_DAMAGE_COOLDOWN) {
+    if (this == player && other.GetComponent<Zombie>() != nullptr && damageCooldown.Get() >= ZOMBIE_DAMAGE_COOLDOWN) {
         TakeDamage(ZOMBIE_DAMAGE);
         damageCooldown.Restart();
     }
