@@ -39,10 +39,15 @@ void PlayerController::Update(float dt) {
         character->Issue(Character::Command(Character::Command::MOVE, direction.x, direction.y));
     }
 
-    // Tiro: alvo é a posição do mouse no mundo (tela + câmera)
+    // Posição do mouse no mundo (tela + câmera)
+    float targetX = input.GetMouseX() + Camera::pos.x;
+    float targetY = input.GetMouseY() + Camera::pos.y;
+
+    // Mira: a arma acompanha o mouse todo frame
+    character->Issue(Character::Command(Character::Command::AIM, targetX, targetY));
+
+    // Tiro: alvo é o mouse
     if (input.MousePress(LEFT_MOUSE_BUTTON)) {
-        float targetX = input.GetMouseX() + Camera::pos.x;
-        float targetY = input.GetMouseY() + Camera::pos.y;
         character->Issue(Character::Command(Character::Command::SHOOT, targetX, targetY));
     }
 }

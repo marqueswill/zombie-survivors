@@ -101,6 +101,14 @@ void Character::Update(float dt) {
                     gunComponent->Shoot(task.pos);
                 }
             }
+        } else if (task.type == Command::AIM) {
+            std::shared_ptr<GameObject> gunObject = gun.lock();
+            if (gunObject != nullptr) {
+                Gun* gunComponent = gunObject->GetComponent<Gun>();
+                if (gunComponent != nullptr) {
+                    gunComponent->Aim(task.pos);
+                }
+            }
         }
 
         taskQueue.pop();

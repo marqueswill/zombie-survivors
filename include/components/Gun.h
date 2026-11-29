@@ -18,6 +18,7 @@ class Gun : public Component {
     void Update(float dt);
     void Render();
     void Shoot(Vec2 target);
+    void Aim(Vec2 target);
 
    private:
     Sound shotSound;

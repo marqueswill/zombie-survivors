@@ -108,7 +108,7 @@ void Gun::Shoot(Vec2 target) {
     }
 
     // Ângulo do centro do personagem até o alvo
-    angle = (target - owner->box.getCenter()).inclination();
+    Aim(target);
 
     // Cria o projétil saindo do cano (ponta da arma na direção do ângulo)
     Vec2 center = owner->box.getCenter();
@@ -126,4 +126,15 @@ void Gun::Shoot(Vec2 target) {
     shotSound.Play(1);
     cooldownState = 1;
     cdTimer.Restart();
+}
+
+// Gira a arma para apontar do centro do personagem até o alvo.
+// Pode ser chamada a qualquer momento, inclusive durante o cooldown.
+void Gun::Aim(Vec2 target) {
+    std::shared_ptr<GameObject> owner = character.lock();
+    if (owner == nullptr) {
+        return;
+    }
+
+    angle = (target - owner->box.getCenter()).inclination();
 }

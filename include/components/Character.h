@@ -19,7 +19,8 @@ class Character : public Component {
     class Command {
        public:
         enum CommandType { MOVE,
-                           SHOOT };
+                           SHOOT,
+                           AIM };
 
         Command(CommandType type, float x, float y);
 
