@@ -1,0 +1,98 @@
+#include "StageState.h"
+
+#include <cmath>
+
+#include "Camera.h"
+#include "Collision.h"
+#include "GameObjectFactory.h"
+#include "InputManager.h"
+#include "components/Collider.h"
+
+StageState::StageState() {
+    AddObject(GameObjectFactory::CreateBackground());
+
+// Borda dos tiles só aparece em build debug, junto com os Colliders
+#ifdef DEBUG
+    AddObject(GameObjectFactory::CreateTileMap(true));
+#else
+    AddObject(GameObjectFactory::CreateTileMap(false));
+#endif
+
+    // Personagem no centro do mapa, com a câmera seguindo ele
+    GameObject* player = GameObjectFactory::CreatePlayer(1280, 1280);
+    AddObject(player);
+    Camera::Follow(player);
+
+    AddObject(GameObjectFactory::CreateWaveSpawner());
+
+    backgroundMusic.Open("assets/audio/BGM.wav");
+    backgroundMusic.Play(-1);
+}
+
+StageState::~StageState() {
+}
+
+// Pré-carrega os assets do estado, para não carregar no meio do jogo
+void StageState::LoadAssets() {
+}
+
+// Executado quando o estado é empilhado
+void StageState::Start() {
+    LoadAssets();
+    StartArray();
+}
+
+void StageState::Pause() {
+}
+
+void StageState::Resume() {
+}
+
+// Trata da atualização do estado das entidades, testes de
+// colisões e a checagem relativa ao encerramento do jogo
+void StageState::Update(float dt) {
+    UpdateArray(dt);
+
+    // Testa colisão entre cada par de objetos com Collider, uma vez por par
+    for (size_t i = 0; i < objectArray.size(); i++) {
+        for (size_t j = i + 1; j < objectArray.size(); j++) {
+            // um objeto pode remover o próprio Collider ao colidir
+            Collider* colliderA = objectArray[i]->GetComponent<Collider>();
+            Collider* colliderB = objectArray[j]->GetComponent<Collider>();
+
+            if (colliderA == nullptr || colliderB == nullptr) {
+                continue;
+            }
+
+            float angleA = objectArray[i]->angleDeg * M_PI / 180;
+            float angleB = objectArray[j]->angleDeg * M_PI / 180;
+
+            if (Collision::IsColliding(colliderA->box, colliderB->box, angleA, angleB)) {
+                objectArray[i]->NotifyCollision(*objectArray[j]);
+                objectArray[j]->NotifyCollision(*objectArray[i]);
+            }
+        }
+    }
+
+    // Se um objeto foi morto, eu removo ele do array
+    for (size_t i = 0; i < objectArray.size();) {
+        if (objectArray[i]->IsDead()) {
+            objectArray.erase(objectArray.begin() + i);
+        } else {
+            i++;
+        }
+    }
+
+    // Flag de interrupção
+    InputManager& input = InputManager::GetInstance();
+    if (input.QuitRequested() || input.KeyPress(ESCAPE_KEY)) {
+        quitRequested = true;
+        return;
+    }
+
+    Camera::Update(dt);
+}
+
+void StageState::Render() {
+    RenderArray();
+}
