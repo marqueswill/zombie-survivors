@@ -117,7 +117,7 @@ void Gun::Shoot(Vec2 target) {
     // Tiro do player acerta os outros; tiro de NPC acerta só o player
     bool targetsPlayer = (owner->GetComponent<Character>() != Character::player);
 
-    State& state = Game::GetInstance().GetState();
+    State& state = Game::GetInstance().GetCurrentState();
     for (int i = -PELLETS_PER_SIDE; i <= PELLETS_PER_SIDE; i++) {
         float pelletAngle = angle + i * PELLET_SPREAD;
         state.AddObject(GameObjectFactory::CreateBullet(muzzle, pelletAngle, BULLET_SPEED, BULLET_DAMAGE, BULLET_MAX_DISTANCE, targetsPlayer));

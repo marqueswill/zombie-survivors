@@ -58,16 +58,21 @@ Game::Game(std::string title, int width, int height) {
         std::cerr << "Erro ao criar renderizador: " << SDL_GetError() << std::endl;
     }
 
-    state = new State();
+    storedState = nullptr;
     input = &InputManager::GetInstance();
     frameStart = SDL_GetTicks();
     dt = 0.0f;
 }
 
 Game::~Game() {
-    if (state != nullptr) {
-        delete state;
-        state = nullptr;
+    if (storedState != nullptr) {
+        delete storedState;
+        storedState = nullptr;
+    }
+
+    // Os estados precisam ser destruídos antes de liberar os recursos
+    while (!stateStack.empty()) {
+        stateStack.pop();
     }
 
     Resources::ClearImages();
@@ -94,23 +99,69 @@ Game::~Game() {
     instance = nullptr;
 }
 
-// Run é um simples loop, que funciona enquanto QuitRequested não
-// retornar true.
-void Game::Run() {
-    state->Start();
+// Guarda o estado para ser empilhado no começo do próximo frame.
+// A maioria dos Push acontece no meio do Update do estado atual.
+void Game::Push(State* state) {
+    storedState = state;
+}
 
-    while (!state->QuitRequested()) {
+// Main game loop com a pilha de estados. Só o estado do topo é
+// atualizado e renderizado.
+void Game::Run() {
+    // Estado inicial, dado pela main
+    if (storedState == nullptr) {
+        return;
+    }
+
+    stateStack.emplace(storedState);
+    storedState = nullptr;
+    stateStack.top()->Start();
+
+    while (!stateStack.empty() && !stateStack.top()->QuitRequested()) {
+        // Primeiro desempilha, depois empilha: as duas coisas podem
+        // acontecer no mesmo frame (ex.: StageState -> EndState)
+        if (stateStack.top()->PopRequested()) {
+            stateStack.pop();
+
+            if (!stateStack.empty()) {
+                stateStack.top()->Resume();
+            }
+        }
+
+        if (storedState != nullptr) {
+            if (!stateStack.empty()) {
+                stateStack.top()->Pause();
+            }
+
+            storedState->Start();
+            stateStack.emplace(storedState);
+            storedState = nullptr;
+        }
+
+        if (stateStack.empty()) {
+            break;
+        }
+
         CalculateDeltaTime();
 
         input->Update();
-        state->Update(dt);
+        stateStack.top()->Update(dt);
 
         SDL_RenderClear(renderer);
-        state->Render();
+        stateStack.top()->Render();
         SDL_RenderPresent(renderer);
 
         SDL_Delay(33);
     }
+
+    // Se saiu por quit, ainda há estados na pilha
+    while (!stateStack.empty()) {
+        stateStack.pop();
+    }
+
+    Resources::ClearImages();
+    Resources::ClearMusics();
+    Resources::ClearSounds();
 }
 
 // Retorna o membro renderer.
@@ -118,9 +169,9 @@ SDL_Renderer* Game::GetRenderer() {
     return renderer;
 }
 
-// Retorna *state.
-State& Game::GetState() {
-    return *state;
+// Retorna o estado do topo da pilha
+State& Game::GetCurrentState() {
+    return *stateStack.top();
 }
 
 // Força o padrão singleton para classe Game

@@ -40,7 +40,7 @@ void WaveSpawner::Update(float dt) {
 
     Wave& wave = waves[currentWave];
 
-    State& state = Game::GetInstance().GetState();
+    State& state = Game::GetInstance().GetCurrentState();
 
     if (zombieCounter < wave.zombies) {
         if (zombieCooldownTimer.Get() >= wave.cooldown) {

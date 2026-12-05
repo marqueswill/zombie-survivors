@@ -55,7 +55,7 @@ Character::~Character() {
 // Cria a arma. Fica aqui (e não no construtor) porque a Gun precisa de
 // um weak_ptr para este objeto, que só existe depois de ele estar no State.
 void Character::Start() {
-    State& state = Game::GetInstance().GetState();
+    State& state = Game::GetInstance().GetCurrentState();
     gun = state.AddObject(GameObjectFactory::CreateGun(state.GetObjectPtr(&associated)));
     associated.AddComponent(new Collider(associated, {0.5f, 0.8f}, {0, 5}));
 }
