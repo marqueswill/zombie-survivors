@@ -31,7 +31,6 @@ EndState::EndState() {
     } else {
         backgroundMusic.Open("assets/audio/endStateLose.ogg");
     }
-    backgroundMusic.Play(-1);
 }
 
 EndState::~EndState() {
@@ -62,11 +61,14 @@ void EndState::Render() {
     RenderArray();
 }
 
+// A música só começa aqui: se tocasse no construtor, o StageState
+// (desempilhado depois) pararia ela ao destruir a própria Music
 void EndState::Start() {
     LoadAssets();
     StartArray();
 
     Camera::pos = Vec2(0, 0);
+    backgroundMusic.Play(-1);
 }
 
 void EndState::Pause() {
