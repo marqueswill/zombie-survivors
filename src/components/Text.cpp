@@ -99,7 +99,8 @@ void Text::SetBlink(float showTime, float hideTime) {
     blinkTimer.Restart();
 }
 
-// Recria a textura com os atributos atuais
+// Recria a textura com os atributos atuais. As funções UTF8 são usadas
+// no lugar das RenderText (que esperam Latin-1) para os acentos aparecerem.
 void Text::RemakeTexture() {
     if (texture != nullptr) {
         SDL_DestroyTexture(texture);
@@ -114,13 +115,13 @@ void Text::RemakeTexture() {
     SDL_Surface* surface = nullptr;
     switch (style) {
         case SOLID:
-            surface = TTF_RenderText_Solid(font, text.c_str(), color);
+            surface = TTF_RenderUTF8_Solid(font, text.c_str(), color);
             break;
         case SHADED:
-            surface = TTF_RenderText_Shaded(font, text.c_str(), color, {0, 0, 0, 255});
+            surface = TTF_RenderUTF8_Shaded(font, text.c_str(), color, {0, 0, 0, 255});
             break;
         case BLENDED:
-            surface = TTF_RenderText_Blended(font, text.c_str(), color);
+            surface = TTF_RenderUTF8_Blended(font, text.c_str(), color);
             break;
     }
 
