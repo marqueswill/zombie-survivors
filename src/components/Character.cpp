@@ -1,5 +1,7 @@
 #include "components/Character.h"
 
+#include <algorithm>
+
 #include "Camera.h"
 #include "Game.h"
 #include "GameObjectFactory.h"
@@ -99,6 +101,10 @@ void Character::Update(float dt) {
             speed = task.pos.normalize() * linearSpeed;
             associated.box.x += speed.x * dt;
             associated.box.y += speed.y * dt;
+
+            // Impede o personagem de sair do mapa
+            associated.box.x = std::max(MAP_MIN_X, std::min(associated.box.x, MAP_MAX_X - associated.box.w));
+            associated.box.y = std::max(MAP_MIN_Y, std::min(associated.box.y, MAP_MAX_Y - associated.box.h));
         } else if (task.type == Command::SHOOT) {
             std::shared_ptr<GameObject> gunObject = gun.lock();
             if (gunObject != nullptr) {

@@ -11,6 +11,12 @@
 #include "Vec2.h"
 #include "components/Component.h"
 
+// Limites do mapa: retângulo 1280x1536 começando em (640, 512)
+#define MAP_MIN_X 640.0f
+#define MAP_MIN_Y 512.0f
+#define MAP_MAX_X (MAP_MIN_X + 1280.0f)
+#define MAP_MAX_Y (MAP_MIN_Y + 1536.0f)
+
 // Personagem do jogo. Não lê input diretamente: recebe comandos (Command)
 // por Issue, que são executados no Update na ordem em que chegaram.
 class Character : public Component {
