@@ -49,7 +49,7 @@ void StageState::Resume() {
 }
 
 // Trata da atualização do estado das entidades, testes de
-// colisões e a checagem relativa ao encerramento do jogo
+// colisões e a checagem relativa ao encerramento da fase
 void StageState::Update(float dt) {
     UpdateArray(dt);
 
@@ -83,10 +83,14 @@ void StageState::Update(float dt) {
         }
     }
 
-    // Flag de interrupção
+    // Fechar a janela encerra o jogo; ESC volta para a tela de título
     InputManager& input = InputManager::GetInstance();
-    if (input.QuitRequested() || input.KeyPress(ESCAPE_KEY)) {
+    if (input.QuitRequested()) {
         quitRequested = true;
+        return;
+    }
+    if (input.KeyPress(ESCAPE_KEY)) {
+        popRequested = true;
         return;
     }
 
