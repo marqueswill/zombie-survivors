@@ -133,9 +133,11 @@ void Game::Run() {
                 stateStack.top()->Pause();
             }
 
-            storedState->Start();
+            // Empilha antes do Start: objetos que chamam GetCurrentState()
+            // no Start (ex.: Character criando a Gun) precisam achar o novo estado
             stateStack.emplace(storedState);
             storedState = nullptr;
+            stateStack.top()->Start();
         }
 
         if (stateStack.empty()) {

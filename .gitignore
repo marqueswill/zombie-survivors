@@ -70,3 +70,5 @@ Testing/
 vendored/
 
 .vscode/
+
+*.patch
