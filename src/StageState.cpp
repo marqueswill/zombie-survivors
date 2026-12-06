@@ -30,6 +30,8 @@ StageState::StageState() {
 }
 
 StageState::~StageState() {
+    // O player é destruído junto com o estado
+    Camera::Unfollow();
 }
 
 // Pré-carrega os assets do estado, para não carregar no meio do jogo

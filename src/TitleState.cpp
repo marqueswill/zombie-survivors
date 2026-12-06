@@ -1,5 +1,6 @@
 #include "TitleState.h"
 
+#include "Camera.h"
 #include "Game.h"
 #include "InputManager.h"
 #include "StageState.h"
@@ -39,10 +40,15 @@ void TitleState::Render() {
 void TitleState::Start() {
     LoadAssets();
     StartArray();
+
+    // A tela de título não usa câmera
+    Camera::pos = Vec2(0, 0);
 }
 
 void TitleState::Pause() {
 }
 
+// Ao voltar do jogo, a câmera ainda está onde o player estava
 void TitleState::Resume() {
+    Camera::pos = Vec2(0, 0);
 }
