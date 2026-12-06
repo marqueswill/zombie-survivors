@@ -78,6 +78,7 @@ Game::~Game() {
     Resources::ClearImages();
     Resources::ClearMusics();
     Resources::ClearSounds();
+    Resources::ClearFonts();
 
     if (renderer != nullptr) {
         SDL_DestroyRenderer(renderer);
@@ -164,6 +165,7 @@ void Game::Run() {
     Resources::ClearImages();
     Resources::ClearMusics();
     Resources::ClearSounds();
+    Resources::ClearFonts();
 }
 
 // Retorna o membro renderer.
