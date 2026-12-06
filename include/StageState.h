@@ -1,6 +1,8 @@
 #ifndef STAGESTATE_H
 #define STAGESTATE_H
 
+#include <memory>
+
 #include "Music.h"
 #include "State.h"
 
@@ -20,6 +22,7 @@ class StageState : public State {
 
    private:
     Music backgroundMusic;
+    std::weak_ptr<GameObject> waveSpawner;  // Expira quando acabam as waves
 };
 
 #endif

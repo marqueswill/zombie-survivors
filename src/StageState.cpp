@@ -4,8 +4,12 @@
 
 #include "Camera.h"
 #include "Collision.h"
+#include "EndState.h"
+#include "Game.h"
+#include "GameData.h"
 #include "GameObjectFactory.h"
 #include "InputManager.h"
+#include "components/Character.h"
 #include "components/Collider.h"
 
 StageState::StageState() {
@@ -23,7 +27,7 @@ StageState::StageState() {
     AddObject(player);
     Camera::Follow(player);
 
-    AddObject(GameObjectFactory::CreateWaveSpawner());
+    waveSpawner = AddObject(GameObjectFactory::CreateWaveSpawner());
 
     backgroundMusic.Open("assets/audio/BGM.wav");
     backgroundMusic.Play(-1);
@@ -97,6 +101,14 @@ void StageState::Update(float dt) {
     }
 
     Camera::Update(dt);
+
+    // Derrota: o player morreu (e já foi removido depois da animação de morte)
+    // Vitória: o WaveSpawner se deletou porque as waves acabaram
+    if (Character::player == nullptr || waveSpawner.expired()) {
+        GameData::playerVictory = (Character::player != nullptr);
+        popRequested = true;
+        Game::GetInstance().Push(new EndState());
+    }
 }
 
 void StageState::Render() {
