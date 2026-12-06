@@ -23,18 +23,17 @@ EndState::EndState() {
     instruction->box.x = 600 - instruction->box.w / 2;
     instruction->box.y = 820 - instruction->box.h / 2;
     AddObject(instruction);
-
-    if (GameData::playerVictory) {
-        backgroundMusic.Open("assets/audio/endStateWin.ogg");
-    } else {
-        backgroundMusic.Open("assets/audio/endStateLose.ogg");
-    }
 }
 
 EndState::~EndState() {
 }
 
 void EndState::LoadAssets() {
+    if (GameData::playerVictory) {
+        backgroundMusic.Open("assets/audio/endStateWin.ogg");
+    } else {
+        backgroundMusic.Open("assets/audio/endStateLose.ogg");
+    }
 }
 
 void EndState::Update(float dt) {

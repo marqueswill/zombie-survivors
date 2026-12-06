@@ -28,9 +28,6 @@ StageState::StageState() {
     Camera::Follow(player);
 
     waveSpawner = AddObject(GameObjectFactory::CreateWaveSpawner());
-
-    backgroundMusic.Open("assets/audio/BGM.wav");
-    backgroundMusic.Play(-1);
 }
 
 StageState::~StageState() {
@@ -40,12 +37,15 @@ StageState::~StageState() {
 
 // Pré-carrega os assets do estado, para não carregar no meio do jogo
 void StageState::LoadAssets() {
+    backgroundMusic.Open("assets/audio/BGM.wav");
 }
 
 // Executado quando o estado é empilhado
 void StageState::Start() {
     LoadAssets();
     StartArray();
+
+    backgroundMusic.Play(-1);
 }
 
 void StageState::Pause() {
