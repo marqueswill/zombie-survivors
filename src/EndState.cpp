@@ -1,10 +1,8 @@
 #include "EndState.h"
 
 #include "Camera.h"
-#include "Game.h"
 #include "GameData.h"
 #include "InputManager.h"
-#include "TitleState.h"
 #include "components/SpriteRenderer.h"
 #include "Text.h"
 
@@ -47,10 +45,9 @@ void EndState::Update(float dt) {
         return;
     }
 
-    // Joga de novo, a partir da tela de título
+    // Volta para a TitleState que ficou embaixo na pilha
     if (input.KeyPress(SPACE_KEY)) {
         popRequested = true;
-        Game::GetInstance().Push(new TitleState());
         return;
     }
 
