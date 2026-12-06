@@ -1,5 +1,6 @@
 #include "components/WaveSpawner.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
 
@@ -48,6 +49,12 @@ void WaveSpawner::Update(float dt) {
             if (zombieCounter == 0) {
                 for (int i = 0; i < wave.npcs; i++) {
                     Vec2 pos = RandomSpawnPosition();
+
+                    // NPCs são Characters e ficam presos no mapa: se nascessem
+                    // fora, pulariam para a borda no primeiro movimento
+                    pos.x = std::max(MAP_MIN_X, std::min(pos.x, MAP_MAX_X));
+                    pos.y = std::max(MAP_MIN_Y, std::min(pos.y, MAP_MAX_Y));
+
                     state.AddObject(GameObjectFactory::CreateNPC(pos.x, pos.y));
                 }
             }
