@@ -19,7 +19,10 @@ Text::Text(GameObject& associated,
       style(style),
       fontFile(fontFile),
       fontSize(fontSize),
-      color(color) {
+      color(color),
+      showTime(0),
+      hideTime(0),
+      visible(true) {
     RemakeTexture();
 }
 
@@ -29,12 +32,25 @@ Text::~Text() {
     }
 }
 
+// Controla o efeito de piscar, se estiver ligado
 void Text::Update(float dt) {
-    (void)dt;
+    if (showTime <= 0) {
+        return;
+    }
+
+    blinkTimer.Update(dt);
+
+    if (visible && blinkTimer.Get() >= showTime) {
+        visible = false;
+        blinkTimer.Restart();
+    } else if (!visible && blinkTimer.Get() >= hideTime) {
+        visible = true;
+        blinkTimer.Restart();
+    }
 }
 
 void Text::Render() {
-    if (texture == nullptr) {
+    if (texture == nullptr || !visible) {
         return;
     }
 
@@ -74,6 +90,13 @@ void Text::SetFontFile(std::string fontFile) {
 void Text::SetFontSize(int fontSize) {
     this->fontSize = fontSize;
     RemakeTexture();
+}
+
+void Text::SetBlink(float showTime, float hideTime) {
+    this->showTime = showTime;
+    this->hideTime = hideTime;
+    visible = true;
+    blinkTimer.Restart();
 }
 
 // Recria a textura com os atributos atuais

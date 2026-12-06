@@ -5,11 +5,23 @@
 #include "InputManager.h"
 #include "StageState.h"
 #include "components/SpriteRenderer.h"
+#include "Text.h"
 
 TitleState::TitleState() {
     GameObject* bg = new GameObject();
     bg->AddComponent(new SpriteRenderer(*bg, "assets/img/Title.png"));
     AddObject(bg);
+
+    // Instrução centralizada na parte de baixo da tela, piscando
+    GameObject* instruction = new GameObject();
+    instruction->box.x = 600 - instruction->box.w / 2;
+    instruction->box.y = 750 - instruction->box.h / 2;
+
+    Text* text = new Text(*instruction, "assets/font/neodgm.ttf", 40, Text::BLENDED,
+                          "Pressione ESPAÇO para começar", {255, 255, 255, 255});
+    text->SetBlink(0.8f, 0.4f);
+    instruction->AddComponent(text);
+    AddObject(instruction);
 }
 
 TitleState::~TitleState() {

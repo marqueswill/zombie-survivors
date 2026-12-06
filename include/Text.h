@@ -7,6 +7,7 @@
 #define INCLUDE_SDL_TTF
 #include "GameObject.h"
 #include "SDL_include.h"
+#include "Timer.h"
 #include "components/Component.h"
 
 // Componente que renderiza um texto com uma fonte carregada de arquivo.
@@ -34,6 +35,10 @@ class Text : public Component {
     void SetFontFile(std::string fontFile);
     void SetFontSize(int fontSize);
 
+    // Faz o texto piscar: fica showTime segundos visível e hideTime escondido.
+    // showTime <= 0 desliga o efeito.
+    void SetBlink(float showTime, float hideTime);
+
    private:
     void RemakeTexture();
 
@@ -45,6 +50,11 @@ class Text : public Component {
     std::string fontFile;
     int fontSize;
     SDL_Color color;
+
+    float showTime;
+    float hideTime;
+    Timer blinkTimer;
+    bool visible;
 };
 
 #endif
